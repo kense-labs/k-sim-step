@@ -14,5 +14,12 @@ fn main() {
     let e = sim_step::advance(bad);
     assert(!e.ok && e.rc == 2);
     assert(sim_step::step_diagnostic(e.rc) == "negative_time_delta");
+    assert(sim_step::step_diagnostic(0) == "ok");
+    assert(sim_step::step_diagnostic(1) == "invalid_fixed_step_or_limit");
+    assert(sim_step::step_diagnostic(2) == "negative_time_delta");
+    assert(sim_step::step_diagnostic(99) == "unknown_error");
+    var cov_s_1 = sim_step::StepSpec { accumulator_ms: 5, frame_dt_ms: 50, fixed_dt_ms: 0, max_substeps: 3 };
+    let cov_r_1 = sim_step::advance(cov_s_1);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
     print("E2E OK");
 }
