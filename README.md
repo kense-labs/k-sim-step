@@ -1,6 +1,6 @@
 # k-sim-step
 
-K1501 · 固定时间步 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1501 · 固定时间步 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 固定时间步物理累加器，按固定步长切分帧耗时并受最大子步数保护，确保零时间步不推进状态与能量。
 
@@ -11,7 +11,7 @@ K1501 · 固定时间步 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sim_step;`：
 
 ```sh
-k add kense-labs/k-sim-step --version "^0.1.0"
+k add kense-labs/k-sim-step --version "^0.1.1"
 k lock
 k audit
 ```
