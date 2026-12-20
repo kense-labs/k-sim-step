@@ -1,7 +1,7 @@
 namespace sim_step;
 
 import std;
-import .internal.core;
+import .internal.sim_step_core;
 
 struct StepSpec {
     accumulator_ms: i64 = 0,
@@ -32,7 +32,7 @@ fn advance(req: StepSpec&) -> StepResult {
         return StepResult { ok: false, rc: 2, .. };
     }
     let total = req.accumulator_ms + req.frame_dt_ms;
-    var steps = core::calc_steps(total, req.fixed_dt_ms);
+    var steps = sim_step_core::calc_steps(total, req.fixed_dt_ms);
     if steps > req.max_substeps { steps = req.max_substeps; }
     let rem = total - steps * req.fixed_dt_ms;
     return StepResult { ok: true, rc: 0, steps_run: steps, rem_ms: rem };
