@@ -1,0 +1,7 @@
+namespace core;
+
+import std;
+
+fn calc_steps(total_ms: i64, fixed_ms: i64) -> i64 {
+    return total_ms / fixed_ms;
+}

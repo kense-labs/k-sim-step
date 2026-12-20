@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 固定时间步物理累加器，按固定步长切分帧耗时并受最大子步数保护，确保零时间步不推进状态与能量。",
+  "domain": "帧耗时(-1..50)、固定步长(0/10)与最大子步数共 24 组时间步验证。",
+  "mutant": [
+    "    if steps > req.max_substeps { steps = req.max_substeps; }",
+    "    if steps > req.max_substeps + 10 { steps = req.max_substeps; }"
+  ]
+}
