@@ -17,14 +17,14 @@ struct StepResult {
     rem_ms:    i64  = 0,
 }
 
-fn step_diagnostic(rc: i64) -> const u8[:] {
+inline fn step_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_fixed_step_or_limit"; }
     if rc == 2 { return "negative_time_delta"; }
     return "unknown_error";
 }
 
-fn advance(req: StepSpec&) -> StepResult {
+inline fn advance(req: StepSpec&) -> StepResult {
     if req.fixed_dt_ms <= 0 || req.max_substeps <= 0 || req.max_substeps > 32 {
         return StepResult { ok: false, rc: 1, .. };
     }
